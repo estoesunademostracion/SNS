@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Negocio de Apps y Webs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ddd;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        section {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        #inicio {
+            background-color: #fff;
+            text-align: center;
+            padding-top: 6rem;
+        }
+
+        #inicio h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #inicio p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        #servicios {
+            background-color: #f9f9f9;
+        }
+
+        #servicios h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .servicio {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        #caracteristicas {
+            background-color: #fff;
+        }
+
+        #caracteristicas h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .caracteristicas-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .caracteristica {
+            flex: 1 1 200px;
+            text-align: center;
+        }
+
+        .caracteristica h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        #portfolio {
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+
+        #portfolio h2 {
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        #contacto {
+            background-color: #fff;
+        }
+
+        #contacto h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .contacto-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .formulario {
+            flex: 1 1 400px;
+        }
+
+        .formulario form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .formulario input, .formulario textarea {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .formulario button {
+            padding: 0.75rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .formulario button:hover {
+            background-color: #0056b3;
+        }
+
+        .info-contacto {
+            flex: 1 1 300px;
+        }
+
+        .info-contacto h3 {
+            margin-bottom: 1rem;
+        }
+
+        .info-contacto p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #007bff;
+                padding: 1rem 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .servicios-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .caracteristicas-list {
+                flex-direction: column;
+            }
+
+            .contacto-info {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Mi Negocio</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#caracteristicas">Características</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="inicio">
+        <h1>Bienvenido a Mi Negocio</h1>
+        <p>Especializados en el desarrollo de aplicaciones móviles y páginas web de alta calidad. Ofrecemos soluciones personalizadas para impulsar tu negocio.</p>
+    </section>
+
+    <section id="servicios">
+        <h2>Nuestros Servicios</h2>
+        <div class="servicios-grid">
+            <div class="servicio">
+                <h3>Desarrollo de Apps</h3>
+                <p>Creamos aplicaciones móviles nativas y híbridas para iOS y Android, adaptadas a tus necesidades.</p>
+            </div>
+            <div class="servicio">
+                <h3>Creación de Webs</h3>
+                <p>Diseñamos y desarrollamos sitios web responsivos, modernos y funcionales.</p>
+            </div>
+            <div class="servicio">
+                <h3>Mantenimiento</h3>
+                <p>Ofrecemos servicios de mantenimiento continuo para asegurar el óptimo funcionamiento de tus apps y webs.</p>
+            </div>
+            <div class="servicio">
+                <h3>Optimización</h3>
+                <p>Mejoramos el rendimiento, la velocidad y la experiencia de usuario de tus proyectos digitales.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="caracteristicas">
+        <h2>¿Por qué elegirnos?</h2>
+        <div class="caracteristicas-list">
+            <div class="caracteristica">
+                <h3>Profesionalismo</h3>
+                <p>Equipo experto con años de experiencia en el sector.</p>
+            </div>
+            <div class="caracteristica">
+                <h3>Rapidez</h3>
+                <p>Entregas puntuales y eficientes para no perder tiempo.</p>
+            </div>
+            <div class="caracteristica">
+                <h3>Personalización</h3>
+                <p>Soluciones a medida para cada cliente y proyecto.</p>
+            </div>
+            <div class="caracteristica">
+                <h3>Soporte Técnico</h3>
+                <p>Asistencia continua y soporte post-entrega.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2>Portfolio</h2>
+        <p>Próximamente nuestros clientes. Aquí mostraremos ejemplos de nuestros trabajos realizados.</p>
+    </section>
+
+    <section id="contacto">
+        <h2>Contacto</h2>
+        <div class="contacto-info">
+            <div class="formulario">
+                <form id="contact-form">
+                    <input type="text" name="nombre" placeholder="Tu Nombre" required>
+                    <input type="email" name="email" placeholder="Tu Email" required>
+                    <textarea name="mensaje" placeholder="Tu Mensaje" rows="5" required></textarea>
+                    <button type="submit">Enviar Mensaje</button>
+                </form>
+            </div>
+            <div class="info-contacto">
+                <h3>Información de Contacto</h3>
+                <p>Email: info@minegocio.com</p>
+                <p>Teléfono: +123 456 7890</p>
+                <p>Redes Sociales: <a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">LinkedIn</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Mi Negocio. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Menú móvil
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Formulario de contacto (simulado)
+        const form = document.getElementById('contact-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Mensaje enviado. Gracias por contactarnos!');
+            form.reset();
+        });
+    </script>
+</body>
+</html>
